@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" style="margin: 0; padding: 0">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Support Ukraine. Protect lives.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      /* Общий фон */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #1b1b1b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #ffffff;
+      }
+
+      /* Контейнер письма */
+      .wrapper {
+        width: 100%;
+        background-color: #1b1b1b;
+        padding: 24px 0 40px;
+      }
+
+      .email-container {
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        background-color: #222222;
+        border-radius: 8px;
+        border: 1px solid #333333;
+      }
+
+      .email-inner {
+        padding: 32px 24px;
+        background-color: #222222;
+        border-radius: 8px;
+        animation: fadeIn 0.7s ease-out forwards;
+        opacity: 0;
+      }
+
+      /* Типографика */
+      h1 {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.35;
+        margin: 0 0 18px;
+      }
+
+      h1 .yellow {
+        color: #ffd400;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 28px 0 12px;
+      }
+
+      p {
+        font-size: 16px;
+        line-height: 1.65;
+        margin: 0 0 14px;
+        color: #f0f0f0;
+      }
+
+      p strong {
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      /* "But the missiles are not." */
+      .highlight-animated {
+        font-weight: 800;
+        color: #ffd400;
+        animation: pulseGlow 2.2s ease-in-out infinite;
+      }
+
+      /* Drone paragraph highlight */
+      .drone-highlight {
+        color: #ffd400;
+        font-weight: 700;
+      }
+
+      /* Изображения */
+      .image {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 6px;
+        display: block;
+        margin: 20px 0;
+        height: auto;
+        animation: imageReveal 0.9s ease-out forwards;
+        opacity: 0;
+      }
+
+      /* Блок текст + маленькое фото рядом (табличная верстка для email-клиентов) */
+      .side-table {
+        width: 100%;
+        border-spacing: 0;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      .side-table td {
+        vertical-align: top;
+      }
+
+      .side-text {
+        width: 60%;
+        padding-right: 10px;
+      }
+
+      .side-image-cell {
+        width: 40%;
+        text-align: right;
+      }
+
+      .side-image {
+        max-width: 200px;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        animation: floatIn 0.9s ease-out forwards;
+        opacity: 0;
+      }
+
+      /* CTA */
+      .cta-button {
+        display: inline-block;
+        padding: 14px 26px;
+        background-color: #ffd400;
+        color: #000000 !important;
+        text-decoration: none;
+        font-weight: 800;
+        border-radius: 999px;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-top: 12px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+        transition: 0.15s ease-out;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.95);
+      }
+
+      /* Tagline с glow pulse */
+      .tagline {
+        margin-top: 32px;
+        font-size: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-align: center;
+        color: #ffd400;
+        animation: pulseGlow 2.2s ease-in-out infinite;
+      }
+
+      /* Animations (безопасны: просто игнорируются старыми клиентами) */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes imageReveal {
+        from {
+          opacity: 0;
+          transform: scale(1.03);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes floatIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulseGlow {
+        0% {
+          text-shadow: 0 0 0px #ffd400;
+        }
+        50% {
+          text-shadow: 0 0 14px #ffd400;
+        }
+        100% {
+          text-shadow: 0 0 0px #ffd400;
+        }
+      }
+
+      /* Мобильная адаптация */
+      @media only screen and (max-width: 480px) {
+        .email-inner {
+          padding: 24px 16px;
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+
+        p {
+          font-size: 15px;
+        }
+
+        .side-text,
+        .side-image-cell {
+          display: block;
+          width: 100% !important;
+          padding: 0;
+        }
+
+        .side-image-cell {
+          text-align: left;
+          margin-top: 10px;
+        }
+
+        .side-image {
+          max-width: 220px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <table
+        class="email-container"
+        role="presentation"
+        cellpadding="0"
+        cellspacing="0"
+        align="center"
+      >
+        <tr>
+          <td>
+            <div class="email-inner">
+              <!-- TEXT FIRST -->
+              <h1>
+                <span class="yellow">Early this morning,</span> while most of us
+                were asleep, Ukraine was attacked.
+              </h1>
+
+              <p>
+                Before sunrise, Russia launched <strong>27 missiles</strong> and
+                <strong>more than 700 drones</strong> at Ukrainian cities.
+              </p>
+
+              <p>
+                <strong>Homes were destroyed.</strong><br />
+                Apartment buildings collapsed.<br />
+                Critical infrastructure was damaged.
+              </p>
+
+              <p>
+                As of now, <strong>54 people are confirmed dead</strong>.<br />
+                Rescue teams are still pulling survivors — and bodies — from the
+                rubble.
+              </p>
+
+              <p>
+                Thousands of families woke up without electricity, water, or
+                heat.<br />
+                Many woke up without a home.
+              </p>
+
+              <p>
+                This is not a battlefield.<br />
+                These were <strong>residential neighborhoods</strong>.<br />
+                Places that looked like yours — just hours earlier.
+              </p>
+
+              <p>
+                Ukraine has been at war for four years.<br />
+                The world is tired.<br />
+                <span class="highlight-animated"
+                  >But the missiles are not.</span
+                >
+              </p>
+
+              <!-- FIRST PHOTO -->
+              <img
+                src="https://media.cnn.com/api/v1/images/stellar/prod/230614160104-01-ukraine-bakhmut-clandestine.jpg?c=16x9&q=h_720,w_1280,c_fill"
+                alt="Destroyed residential area in Bakhmut, Ukraine"
+                class="image"
+              />
+
+              <!-- TEXT BETWEEN PHOTOS -->
+              <h2>Why drones matter</h2>
+
+              <p class="drone-highlight">
+                Ukrainian air-defense drones stop attacks before they reach
+                homes.<br />
+                They save lives quietly — without headlines — by preventing the
+                next explosion.
+              </p>
+
+              <!-- SECOND PHOTO -->
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhb-j74WLXAnHiiNMaY_eFMGEEQ3Dh83ZBEg&s"
+                alt="Destroyed building after missile strike in Ukraine"
+                class="image"
+              />
+
+              <!-- SIDE-BY-SIDE: TEXT + SMALL DRONE PHOTO -->
+              <table
+                class="side-table"
+                role="presentation"
+                cellpadding="0"
+                cellspacing="0"
+              >
+                <tr>
+                  <td class="side-text">
+                    <p>
+                      Every drone means:<br />
+                      • one more missile intercepted<br />
+                      • one more family sleeping through the night<br />
+                      • one less morning like this
+                    </p>
+                  </td>
+                  <td class="side-image-cell">
+                    <img
+                      src="https://ts1.mm.bing.net/th?id=OIP.-koyLFFU7ciuI5spEUwZyAHaE8&pid=15.1"
+                      alt="Ukrainian drone operator"
+                      class="side-image"
+                    />
+                  </td>
+                </tr>
+              </table>
+
+              <!-- INSERTED TEXT -->
+              <p style="margin-top: 24px; font-weight: 700; color: #ffd400">
+                This is not about politics. It’s about keeping people alive.
+              </p>
+
+              <p>
+                If you’re able, please consider supporting Ukraine’s defense
+                today.
+              </p>
+
+              <!-- CTA -->
+              <a
+                href="https://dignitas.fund/donate/"
+                target="_blank"
+                class="cta-button"
+              >
+                Donate to protect civilians
+              </a>
+
+              <!-- TAGLINE -->
+              <p class="tagline">Support Ukraine. Protect lives.</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
